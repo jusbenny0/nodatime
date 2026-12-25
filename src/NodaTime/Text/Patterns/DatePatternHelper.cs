@@ -133,7 +133,16 @@ internal static class DatePatternHelper
             IReadOnlyList<string> textValues = count == 3
                 ? (genitive ? formatInfo.ShortMonthGenitiveNames : formatInfo.ShortMonthNames)
                 : (genitive ? formatInfo.LongMonthGenitiveNames : formatInfo.LongMonthNames);
-            return (value, sb) => sb.Append(textValues[getter(value)]);
+            // Some calendars have more months than the culture has names for. Any month without a name is formatted as an empty string.
+            int textValueCount = textValues.Count;
+            return (value, sb) =>
+            {
+                int month = getter(value);
+                if (month < textValueCount)
+                {
+                    sb.Append(textValues[month]);
+                }
+            };
         }
     }
 
