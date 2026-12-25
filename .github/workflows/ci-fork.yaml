@@ -1,0 +1,31 @@
+name: CI fork
+on:
+  push:
+    branches: ['ci/**']
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with: {submodules: true}
+    - uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: |
+          8.0.x
+          10.0.x
+          11.0.x
+    - run: build/ci.sh
+  windows-net48:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v7
+      with: {submodules: true}
+    - uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: |
+          8.0.x
+          10.0.x
+          11.0.x
+    - run: dotnet test -c Release -f net48 src/NodaTime.Test
